@@ -2,34 +2,38 @@
 {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "name": {{ site.Title | jsonify }},
-  "url": {{ .Site.BaseURL | jsonify }},
-  "description": {{ (or .Description site.Params.description) | jsonify }}
+  "name": {{ site.Title | jsonify | safeJS }},
+  "url": {{ site.BaseURL | jsonify | safeJS }},
+  "description": {{ (or .Description site.Params.description) | jsonify | safeJS }}
 }
 </script>
-{{ if not .IsHome }}
+{{- if not .IsHome }}
+{{- $type := "WebPage" -}}
+{{- if .IsNode }}{{ $type = "CollectionPage" }}{{ else if .Date }}{{ $type = "Article" }}{{ end -}}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": {{ .Title | jsonify }},
-  "url": {{ .Permalink | jsonify }},
-  {{ with .Date }}"datePublished": {{ .Format "2006-01-02" | jsonify }},{{ end }}
-  {{ with .Lastmod }}"dateModified": {{ .Format "2006-01-02" | jsonify }},{{ end }}
-  "description": {{ (or .Description site.Params.description) | jsonify }},
-  "mainEntityOfPage": {{ .Permalink | jsonify }},
+  "@type": {{ $type | jsonify | safeJS }},
+  "name": {{ .Title | jsonify | safeJS }},
+  "url": {{ .Permalink | jsonify | safeJS }},
+  {{ if eq $type "Article" -}}
+  {{ with .Date }}"datePublished": {{ .Format "2006-01-02" | jsonify | safeJS }},{{ end }}
+  {{ with .Lastmod }}"dateModified": {{ .Format "2006-01-02" | jsonify | safeJS }},{{ end }}
+  "mainEntityOfPage": {{ .Permalink | jsonify | safeJS }},
   "author": {
     "@type": "Person",
-    "name": {{ (site.Params.author | default site.Title) | jsonify }}
+    "name": {{ (site.Params.author | default site.Title) | jsonify | safeJS }}
   },
   "publisher": {
     "@type": "Person",
-    "name": {{ (site.Params.author | default site.Title) | jsonify }}
+    "name": {{ (site.Params.author | default site.Title) | jsonify | safeJS }}
   },
-  "image": {{ ((site.Params.ogImage | default "og-image.png") | absURL) | jsonify }}
+  "image": {{ ((site.Params.ogImage | default "og-image.png") | absURL) | jsonify | safeJS }},
+  {{ end -}}
+  "description": {{ (or .Description site.Params.description) | jsonify | safeJS }}
 }
 </script>
-{{ end -}}
+{{- end -}}
 {{- $sections := .Ancestors | append . -}}
 {{- if gt (len $sections) 1 }}
 <script type="application/ld+json">
@@ -42,8 +46,8 @@
     {
       "@type": "ListItem",
       "position": {{ add $i 1 }},
-      "name": {{ or $p.Title $p.LinkTitle (site.Title) | jsonify }},
-      "item": {{ $p.Permalink | jsonify }}
+      "name": {{ or $p.Title $p.LinkTitle (site.Title) | jsonify | safeJS }},
+      "item": {{ $p.Permalink | jsonify | safeJS }}
     }
     {{- end }}
   ]

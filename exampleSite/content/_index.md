@@ -1,3 +1,3 @@
-A single-column Hugo theme for reading: warm light and dark palettes, full-text search, and a small set of page features. No CSS or JavaScript framework.
+A single-column Hugo theme for reading: monochrome palettes, system dark mode, and a small set of page features. No CSS or JavaScript framework.
 
-Press `Ctrl+K` to search, `Ctrl+Shift+L` to toggle light and dark, and click any image to open it in the lightbox.
+Math renders server-side, images open full size in a new tab, and nothing on the page runs JavaScript.

@@ -1,0 +1,5 @@
+{{- $attrs := "" }}
+{{- range $k, $v := .Attributes }}{{ $attrs = printf "%s %s=%q" $attrs $k (string $v) }}{{ end }}
+<div class="code-container"{{ $attrs | safeHTMLAttr }}>
+  {{ highlight .Inner .Type .Options }}
+</div>

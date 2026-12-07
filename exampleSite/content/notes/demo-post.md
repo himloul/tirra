@@ -1,7 +1,7 @@
 ---
 title: "A tour of tirra"
 date: 2026-08-09
-description: "Everything the theme can do on one page: headings, callouts, math, diagrams, images, and code."
+description: "Everything the theme can do on one page: headings, callouts, math, images, and code."
 tags: ["demo", "theme"]
 ---
 
@@ -26,24 +26,11 @@ $$
 
 No JavaScript is needed; the KaTeX stylesheet loads only on pages that contain math.
 
-## Mermaid
-
-```mermaid
-flowchart LR
-  A[Hugo] --> B[tirra]
-  B --> C[Dark mode]
-  B --> D[Search]
-  B --> E[KaTeX]
-  B --> F[Mermaid]
-```
-
-Mermaid is loaded from the CDN only on pages that contain a `mermaid` code fence, and the diagram opens full screen.
-
 ## Images
 
 ![A placeholder image](images/demo.svg "Optional caption")
 
-Clicking an image opens it in the lightbox. Press `Esc` to close.
+Clicking an image opens the full-size file in a new tab.
 
 ## Code
 

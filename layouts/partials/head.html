@@ -1,63 +1,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>
-(function(){var t=localStorage.getItem("theme");document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"))})();
-</script>
 <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} — {{ site.Title }}{{ end }}</title>
 {{ $desc := .Description | default site.Params.description }}
 {{ with $desc }}<meta name="description" content="{{ . }}">{{ end }}
 <link rel="icon" href="{{ "favicon.ico" | relURL }}">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32x32.png" | relURL }}">
 <link rel="icon" type="image/png" sizes="16x16" href="{{ "favicon-16x16.png" | relURL }}">
-<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
-{{ with .OutputFormats.Get "WEBMANIFEST" }}<link rel="manifest" href="{{ .RelPermalink }}">{{ end }}
-<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="canonical" href="{{ .Permalink }}">
 <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
 <meta property="og:description" content="{{ $desc }}">
-<meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
+<meta property="og:type" content="{{ if and .IsPage .Date }}article{{ else }}website{{ end }}">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:locale" content="{{ site.Language.Lang | default "en" }}">
 <meta property="og:image" content="{{ site.Params.ogImage | default "og-image.png" | absURL }}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+{{ if not site.Params.ogImage }}<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">{{ end }}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:description" content="{{ $desc }}">
 <meta name="twitter:image" content="{{ site.Params.ogImage | default "og-image.png" | absURL }}">
-<meta name="theme-color" content="{{ with site.Params.theme.color.light }}{{ . }}{{ else }}#fff{{ end }}">
+{{ $light := "#fff" }}{{ with site.Params.theme.color.light }}{{ $light = . }}{{ end }}
+{{ $dark := "#111111" }}{{ with site.Params.theme.colorDark.light }}{{ $dark = . }}{{ end }}
+<meta name="theme-color" content="{{ $light }}" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="{{ $dark }}" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
-{{ $gf := site.Params.theme.font.google }}
-{{ $families := slice }}
-{{ range $k, $v := $gf }}
-  {{ if $v }}
-    {{ $spec := $v }}
-    {{ if not (in $v ":") }}{{ $spec = printf "%s:wght@400;500;600;700" $v }}{{ end }}
-    {{ $families = $families | append (printf "family=%s" (replace $spec " " "+")) }}
-  {{ end }}
-{{ end }}
-{{ if $families }}
-{{ $gfURL := printf "https://fonts.googleapis.com/css2?%s&display=swap" (delimit $families "&") }}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="{{ $gfURL | safeURL }}" rel="stylesheet">
-{{ end }}
+<link rel="preload" href="{{ "fonts/source-sans-3.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/crimson-pro.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{ if .IsHome }}<link rel="preload" href="{{ "fonts/amiri-arabic.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>{{ end }}
 {{ $css := resources.Get "css/main.css" | resources.Minify | resources.Fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
   {{ with site.Params.theme }}
+{{ if or .contentWidth .font .color .colorDark }}
 <style>
 :root {
   {{ with .contentWidth }}--content-width: {{ . }};{{ end }}
   {{ $fallbacks := dict "body" "system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'" "heading" "system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'" "code" "ui-monospace, 'SF Mono', Menlo, Consolas, monospace" "arabic" "serif" }}
-  {{ $gd := site.Params.theme.font.google }}
-  {{ $gf := .font }}
+  {{ $families := site.Params.theme.font }}
   {{ range $role, $fallback := $fallbacks }}
-    {{ $stack := index $gf $role }}
-    {{ if not $stack }}
-      {{ $name := index $gd $role }}
-      {{ if $name }}{{ $stack = printf "%q, %s" (index (split $name ":") 0) $fallback }}{{ end }}
+    {{ with index $families $role }}
+      {{ $family := index (split . ":") 0 }}
+      --font-{{ $role }}: {{ printf "%q, %s" $family $fallback | safeCSS }};
     {{ end }}
-    {{ with $stack }}--font-{{ $role }}: {{ . | safeCSS }};{{ end }}
   {{ end }}
   {{ with .color.light }}--light: {{ . }};{{ end }}
   {{ with .color.lightgray }}--lightgray: {{ . }};{{ end }}
@@ -65,38 +48,26 @@
   {{ with .color.darkgray }}--darkgray: {{ . }};{{ end }}
   {{ with .color.dark }}--dark: {{ . }};{{ end }}
   {{ with .color.highlight }}--highlight: {{ . }};{{ end }}
-  {{ with .color.textHighlight }}--textHighlight: {{ . }};{{ end }}
-  {{ with .color.calloutInfo }}--callout-info: {{ . }};{{ end }}
-  {{ with .color.calloutTip }}--callout-tip: {{ . }};{{ end }}
-  {{ with .color.calloutImportant }}--callout-important: {{ . }};{{ end }}
-  {{ with .color.calloutWarning }}--callout-warning: {{ . }};{{ end }}
-  {{ with .color.calloutAlert }}--callout-alert: {{ . }};{{ end }}
 }
 {{ with .colorDark }}
-[data-theme="dark"] {
-  {{ with .light }}--light: {{ . }};{{ end }}
-  {{ with .lightgray }}--lightgray: {{ . }};{{ end }}
-  {{ with .gray }}--gray: {{ . }};{{ end }}
-  {{ with .darkgray }}--darkgray: {{ . }};{{ end }}
-  {{ with .dark }}--dark: {{ . }};{{ end }}
-  {{ with .highlight }}--highlight: {{ . }};{{ end }}
-  {{ with .textHighlight }}--textHighlight: {{ . }};{{ end }}
-  {{ with .link }}--link: {{ . }};{{ end }}
-  {{ with .linkUnderline }}--link-underline: {{ . }};{{ end }}
-  {{ with .calloutInfo }}--callout-info: {{ . }};{{ end }}
-  {{ with .calloutTip }}--callout-tip: {{ . }};{{ end }}
-  {{ with .calloutImportant }}--callout-important: {{ . }};{{ end }}
-  {{ with .calloutWarning }}--callout-warning: {{ . }};{{ end }}
-  {{ with .calloutAlert }}--callout-alert: {{ . }};{{ end }}
+@media (prefers-color-scheme: dark) {
+  :root {
+    {{ with .light }}--light: {{ . }};{{ end }}
+    {{ with .lightgray }}--lightgray: {{ . }};{{ end }}
+    {{ with .gray }}--gray: {{ . }};{{ end }}
+    {{ with .darkgray }}--darkgray: {{ . }};{{ end }}
+    {{ with .dark }}--dark: {{ . }};{{ end }}
+    {{ with .highlight }}--highlight: {{ . }};{{ end }}
+    {{ with .link }}--link: {{ . }};{{ end }}
+    {{ with .linkUnderline }}--link-underline: {{ . }};{{ end }}
+  }
 }
 {{ end }}
 </style>
 {{ end }}
+{{ end }}
 {{ if or (.Page.Store.Get "hasMath") (.Param "katex") }}
 <link rel="stylesheet" href="{{ "katex/katex.min.css" | relURL }}">
 {{ end }}
-{{ with site.Params.analytics.plausible }}
-<script defer data-domain="{{ . }}" src="https://plausible.io/js/script.js"></script>
-{{ end }}
+
 {{ partial "jsonld.html" . }}
-{{ partial "head-extra.html" . }}

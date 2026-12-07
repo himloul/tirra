@@ -1,7 +1,6 @@
 {{ define "main" }}
 <div class="container">
   <article>
-    {{ partial "breadcrumbs.html" . }}
     <h1 class="article-title">{{ .Title }}</h1>
     {{ with .Content }}<div>{{ . }}</div>{{ end }}
     <ul class="item-list">

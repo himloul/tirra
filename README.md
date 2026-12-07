@@ -18,10 +18,10 @@ Demo: https://tirra-hugo.pages.dev/ · Requires Hugo ≥ 0.146.0
 
 ## What you get
 
-- **Reading:** narrow column, TOC, reading time, progress bar, back-to-top
-- **Writing:** plain Markdown with server-side KaTeX, `mermaid` fences, and `> [!type]` callouts
+- **Reading:** narrow column, TOC, reading time, scroll progress
+- **Writing:** plain Markdown with server-side KaTeX and `> [!type]` callouts
 - **Navigation:** folders under `content/` become pages with breadcrumbs — an Obsidian vault drops in as-is
-- **Web basics:** dark mode (system + remembered toggle), full-text search (`Ctrl+K`), offline reading + installable app (service worker + manifest), heading anchors, JSON-LD and Open Graph meta
+- **Web basics:** no JavaScript, dark mode follows the system, heading anchors, JSON-LD and Open Graph meta
 
 ## Install
 
@@ -40,7 +40,7 @@ theme = "tirra"
 
 ## Start
 
-Copy `exampleSite/` - a working demo of everything — edit `baseURL` and `title`, delete the demo posts. Palettes, fonts, width, and search tuning live under `[params.theme]` in `hugo.toml`. Palette and callout colors default to `assets/css/main.css`; set only the keys you want to override.
+Copy `exampleSite/` — edit `baseURL` and `title`, delete the demo posts. Palette, fonts, and width live under `[params.theme]` in `hugo.toml`; defaults are in `assets/css/main.css`. Set only the keys you want to override. Fonts are self-hosted in `static/fonts/`; `[params.theme.font]` only sets the CSS family names.
 
 ## License
 

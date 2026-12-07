@@ -1,11 +1,10 @@
 {{ define "main" }}
 <div class="container">
   <article>
-    {{ partial "breadcrumbs.html" . }}
     <h1 class="article-title">{{ .Title }}</h1>
     {{ with .Content }}<div>{{ . }}</div>{{ end }}
     <div class="card-grid">
-      {{ range .Pages }}
+      {{ range .Pages }}{{ if not .Params.unlisted }}
       <a class="card" href="{{ .RelPermalink }}">
         <div class="card-cover">
           {{ with .Param "image" }}
@@ -21,7 +20,7 @@
           {{ with .Description }}<div class="card-desc">{{ . }}</div>{{ end }}
         </div>
       </a>
-      {{ end }}
+      {{ end }}{{ end }}
     </div>
   </article>
 </div>

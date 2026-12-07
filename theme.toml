@@ -1,16 +1,17 @@
 name = "tirra"
 license = "MIT"
 licenselink = "https://github.com/himloul/tirra/blob/main/LICENSE"
-description = "Minimal reading-first Hugo theme with dark mode, search, TOC, lightbox, Mermaid, and KaTeX"
+description = "Minimal, no-JavaScript reading theme for Hugo: system dark mode, TOC, backlinks, KaTeX, monochrome highlighting"
 homepage = "https://github.com/himloul/tirra"
 demosite = "https://tirra-hugo.pages.dev"
-tags = ["blog", "reading", "minimal", "dark-mode", "search", "pwa", "responsive"]
+tags = ["blog", "reading", "minimal", "dark-mode", "no-javascript", "responsive"]
 features = [
-  "dark mode with system preference detection and toggle",
-  "full-text search (Ctrl+K) over the JSON page index",
+  "no JavaScript",
+  "self-hosted fonts, no third-party requests",
+  "dark mode follows the system preference",
   "server-side KaTeX math",
-  "Mermaid diagrams with full-screen view",
-  "progressive web app with offline service worker",
+  "table of contents and backlinks",
+  "breadcrumbs from the content folder tree",
 ]
 min_version = "0.146.0"
 

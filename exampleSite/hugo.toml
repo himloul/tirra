@@ -5,7 +5,7 @@ defaultContentLanguage = "en"
 enableRobotsTXT = true
 
 [params]
-  description = "A single-column Hugo theme for reading: warm palettes, dark mode, search, and a small set of page features."
+  description = "A single-column Hugo theme for reading: monochrome palettes, system dark mode, and a small set of page features."
   author = "tirra"
 
   [params.social]
@@ -13,7 +13,7 @@ enableRobotsTXT = true
 
   [params.theme]
 
-    [params.theme.font.google]
+    [params.theme.font]
       body = "Source Sans 3"
       heading = "Crimson Pro"
 
@@ -22,9 +22,6 @@ enableRobotsTXT = true
     # [params.theme.color]
     #   light = "#fff"
 
-    # Analytics: set your Plausible domain to enable.
-    # [params.analytics]
-    #   plausible = "your-domain.example.org"
 
 [sitemap]
   changefreq = "weekly"
@@ -32,15 +29,6 @@ enableRobotsTXT = true
 
 [taxonomies]
   tag = "tags"
-
-[outputs]
-  home = ["HTML", "RSS", "JSON", "WEBMANIFEST"]
-
-[outputFormats.WEBMANIFEST]
-  mediaType = "application/manifest+json"
-  baseName = "manifest"
-  isHTML = false
-  noUgly = true
 
 [markup]
   _merge = "deep"

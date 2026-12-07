@@ -14,8 +14,7 @@
 {{- end }}
 {{- $w := .Attributes.width | default $width }}
 {{- $h := .Attributes.height | default $height }}
-{{- $attrs := printf "src=%q" (.Destination | safeURL) }}
-{{- with .PlainText }}{{ $attrs = printf "%s alt=%q" $attrs . }}{{ end }}
+{{- $attrs := printf "src=%q alt=%q" (.Destination | safeURL) (.PlainText | default "") }}
 {{- with $w }}{{ $attrs = printf "%s width=%q" $attrs (string .) }}{{ end }}
 {{- with $h }}{{ $attrs = printf "%s height=%q" $attrs (string .) }}{{ end }}
 {{- range $k, $v := .Attributes }}{{ if and (ne $k "width") (ne $k "height") }}{{ $attrs = printf "%s %s=%q" $attrs $k (string $v) }}{{ end }}{{ end }}
