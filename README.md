@@ -18,7 +18,7 @@ Demo: https://tirra-hugo.pages.dev/ · Requires Hugo ≥ 0.146.0
 
 ## What you get
 
-- **Reading:** narrow column, TOC, reading time, scroll progress
+- **Reading:** narrow column, TOC, reading time, scroll progress (CSS-only, so no bar in Firefox)
 - **Writing:** plain Markdown with server-side KaTeX and `> [!type]` callouts
 - **Navigation:** folders under `content/` become pages with breadcrumbs — an Obsidian vault drops in as-is
 - **Web basics:** no JavaScript, dark mode follows the system, heading anchors, JSON-LD and Open Graph meta

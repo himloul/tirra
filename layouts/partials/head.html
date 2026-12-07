@@ -48,6 +48,8 @@
   {{ with .color.darkgray }}--darkgray: {{ . }};{{ end }}
   {{ with .color.dark }}--dark: {{ . }};{{ end }}
   {{ with .color.highlight }}--highlight: {{ . }};{{ end }}
+  {{ with .color.link }}--link: {{ . }};{{ end }}
+  {{ with .color.linkUnderline }}--link-underline: {{ . }};{{ end }}
 }
 {{ with .colorDark }}
 @media (prefers-color-scheme: dark) {
@@ -66,6 +68,7 @@
 </style>
 {{ end }}
 {{ end }}
+{{ $noop := .WordCount }}
 {{ if or (.Page.Store.Get "hasMath") (.Param "katex") }}
 <link rel="stylesheet" href="{{ "katex/katex.min.css" | relURL }}">
 {{ end }}
