@@ -185,6 +185,14 @@ pre code {
   padding: 0;
 }
 
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.katex-display::-webkit-scrollbar { display: none; }
+
 blockquote {
   margin: 1rem 0;
   padding-left: 1rem;
@@ -202,7 +210,95 @@ hr {
   margin: 2em 0;
 }
 
-table { width: 100%; margin: 1em 0; border-collapse: collapse; }
+/* Fade overlays sit above the table; scroll-driven animations reveal the left
+   one and hide the right one only when there is more table that way. */
+.table-wrap {
+  position: relative;
+  margin: 1em 0;
+  timeline-scope: --table;
+}
+
+.table-scroll { overflow-x: auto; }
+
+.table-wrap::before,
+.table-wrap::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: 48px;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 1;
+}
+
+.table-wrap::before {
+  left: 0;
+  background: linear-gradient(to right, var(--light), transparent);
+}
+
+.table-wrap::after {
+  right: 0;
+  background: linear-gradient(to left, var(--light), transparent);
+}
+
+.table-hint {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-top: -14px;
+  border-radius: 50%;
+  background: var(--light);
+  box-shadow: 0 0 0 1px var(--lightgray);
+  color: var(--gray);
+  font-size: 1.4rem;
+  line-height: 1;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 2;
+}
+
+.table-hint-prev { left: 8px; }
+.table-hint-next { right: 8px; }
+.table-hint-prev::before { content: "‹"; }
+.table-hint-next::before { content: "›"; }
+
+@supports (animation-timeline: scroll()) {
+  .table-scroll {
+    scroll-timeline: --table inline;
+    scrollbar-width: none;
+  }
+
+  .table-scroll::-webkit-scrollbar { display: none; }
+
+  .table-wrap::before,
+  .table-hint-prev {
+    animation: table-fade-in linear both;
+    animation-timeline: --table;
+    animation-range: 0 48px;
+  }
+
+  .table-wrap::after,
+  .table-hint-next {
+    animation: table-fade-out linear both;
+    animation-timeline: --table;
+    animation-range: calc(100% - 48px) 100%;
+  }
+}
+
+@keyframes table-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes table-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+table { width: max-content; min-width: 100%; border-collapse: collapse; }
 th, td { padding: 0.5em 0.75em; text-align: left; }
 th { border-bottom: 2px solid var(--gray); }
 
@@ -595,6 +691,15 @@ footer a {
     color: #000 !important;
     text-decoration-color: #888;
   }
+
+  /* Paper has no scroll position: drop the cues and let the table wrap. */
+  .table-wrap::before,
+  .table-wrap::after { display: none; }
+
+  .table-scroll,
+  .katex-display { overflow: visible; }
+
+  table { width: 100%; min-width: 0; }
 
   pre, table, img, blockquote { break-inside: avoid; }
 
