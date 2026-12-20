@@ -2,12 +2,12 @@
 <div class="container">
   <article>
     <h1 class="article-title">{{ .Title }}</h1>
-    {{ with .Content }}<div>{{ . }}</div>{{ end }}
+    {{ with .Description }}<p class="article-description">{{ . }}</p>{{ end }}
     <ul class="item-list">
-      {{ range .Pages }}{{ if not .Params.unlisted }}
+      {{ range .Pages.ByDate.Reverse }}{{ if not .Params.unlisted }}
       <li>
         <a href="{{ .RelPermalink }}"{{ if .Draft }} class="draft"{{ end }}>{{ .Title }}</a>
-        {{ with .Date }}<span class="date">{{ .Format "Jan 2006" }}</span>{{ end }}
+        <p class="item-desc">{{ with .Date }}<span class="date">{{ if eq $.Section "projects" }}{{ .Format "2006" }}{{ else }}{{ .Format "Jan 2006" }}{{ end }}</span>{{ end }}{{ if and .Date .Description }} — {{ end }}{{ .Description }}</p>
       </li>
       {{ end }}{{ end }}
     </ul>
