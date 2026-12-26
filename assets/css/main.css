@@ -425,28 +425,15 @@ footer a {
   margin: 1.5em 0 0;
 }
 
-.item-list li { padding: 0.9em 0; }
+.item-list li { padding: 0.75em 0; }
 
 .item-list a {
-  display: block;
   color: var(--dark);
   font-weight: 600;
 }
 .item-list a.draft { color: color-mix(in srgb, var(--dark) 55%, transparent); }
 @media (hover: hover) {
   .item-list a.draft:hover { color: color-mix(in srgb, var(--dark) 80%, transparent); }
-}
-
-.item-list .item-desc {
-  margin: 0.15em 0 0;
-  font-size: 0.9rem;
-  color: var(--gray);
-  line-height: 1.5;
-}
-
-.item-list .date {
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
 }
 
 .tag-list {

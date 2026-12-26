@@ -5,10 +5,7 @@
     {{ with .Description }}<p class="article-description">{{ . }}</p>{{ end }}
     <ul class="item-list">
       {{ range .Pages.ByDate.Reverse }}{{ if not .Params.unlisted }}
-      <li>
-        <a href="{{ .RelPermalink }}"{{ if .Draft }} class="draft"{{ end }}>{{ .Title }}</a>
-        <p class="item-desc">{{ with .Date }}<span class="date">{{ if eq $.Section "projects" }}{{ .Format "2006" }}{{ else }}{{ .Format "Jan 2006" }}{{ end }}</span>{{ end }}{{ if and .Date .Description }} — {{ end }}{{ .Description }}</p>
-      </li>
+      <li><a href="{{ .RelPermalink }}"{{ if .Draft }} class="draft"{{ end }}>{{ .Title }}</a></li>
       {{ end }}{{ end }}
     </ul>
   </article>
