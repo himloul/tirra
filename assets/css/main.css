@@ -425,7 +425,13 @@ footer a {
   margin: 1.5em 0 0;
 }
 
-.item-list li { padding: 0.75em 0; }
+.item-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1em;
+  padding: 0.8em 0;
+}
 
 .item-list a {
   color: var(--dark);
@@ -434,6 +440,21 @@ footer a {
 .item-list a.draft { color: color-mix(in srgb, var(--dark) 55%, transparent); }
 @media (hover: hover) {
   .item-list a.draft:hover { color: color-mix(in srgb, var(--dark) 80%, transparent); }
+}
+
+.item-list .date {
+  font-size: 0.85rem;
+  color: var(--gray);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .item-list li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.1em;
+  }
 }
 
 .tag-list {
